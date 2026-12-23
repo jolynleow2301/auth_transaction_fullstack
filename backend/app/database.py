@@ -8,5 +8,5 @@ def get_db():
         user=Config.DB_USER,
         password=Config.DB_PASSWORD,
         database=Config.DB_NAME,
-        cursorclass=pymysql.cursors.DictCursor,
+        cursorclass=pymysql.cursors.DictCursor,  # any row that this cursor brings back will be formatted as python dict
     )
