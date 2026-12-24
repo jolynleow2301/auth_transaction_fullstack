@@ -1,0 +1,12 @@
+import pymysql
+from app.config import Config
+
+
+def get_db():
+    return pymysql.connect(
+        host=Config.DB_HOST,
+        user=Config.DB_USER,
+        password=Config.DB_PASSWORD,
+        database=Config.DB_NAME,
+        cursorclass=pymysql.cursors.DictCursor,  # any row that this cursor brings back will be formatted as python dict
+    )
