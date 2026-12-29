@@ -29,7 +29,9 @@ export default function DashboardPage({ onLogout }) {
       setLoading(false);
     }
   };
-  useEffect(() => fetchTransactions(), []);
+  useEffect(() => {
+    fetchTransactions();
+  }, []);
 
   const handleCreate = async (payload) => {
     setError("");

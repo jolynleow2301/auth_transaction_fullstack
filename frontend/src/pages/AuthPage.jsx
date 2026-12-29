@@ -19,9 +19,11 @@ export default function AuthPage({ onLoginSuccess }) {
         const res = await loginUser(email, password);
         setEmail("");
         setPassword("");
+        console.log("access_token is ", res.data.access_token);
         onLoginSuccess(res.data.access_token);
       }
     } catch (err) {
+      console.error("Login error:", err);
       setAuthError(err.response?.data?.error || "Authentication failed.");
     }
   };

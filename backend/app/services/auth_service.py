@@ -18,7 +18,7 @@ def register_user(email, password):
         user_repo.create_user(email, pw_hash)
         return {"message": "User registered"}, 201
     except pymysql.err.IntegrityError:
-        return {"error: Email already exists"}, 409
+        return {"error": "Email already exists"}, 409
 
 
 def login_user(email, password):
@@ -27,7 +27,7 @@ def login_user(email, password):
 
     user = user_repo.get_user_by_email(email)
     if not user or not check_password_hash(user["password_hash"], password):
-        return {"error: Invalid email or password"}, 401
+        return {"error": "Invalid email or password"}, 401
 
     token = create_access_token(identity=str(user["id"]))
     return {"access_token": token, "email": user["email"]}, 200
