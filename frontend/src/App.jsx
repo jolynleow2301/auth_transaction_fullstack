@@ -1,21 +1,42 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import AuthPage from "./pages/AuthPage";
 import DashboardPage from "./pages/DashboardPage";
+import { getCurrentUser, logoutUser } from "./api/authApi";
 
 export default function App() {
-  const [token, setToken] = useState(() => localStorage.getItem("token"));
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticating, setIsAuthenticating] = useState(true);
+
+  useEffect(() => {
+    const fetchCurrentUser = async () => {
+      try {
+        await getCurrentUser();
+        setIsAuthenticated(true);
+      } catch {
+        setIsAuthenticated(false);
+      } finally {
+        setIsAuthenticating(false);
+      }
+    };
+    fetchCurrentUser();
+  }, []);
 
   const handleLoginSuccess = (newToken) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
+    setIsAuthenticated(true);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    setToken(null);
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+    } finally {
+      setIsAuthenticated(false);
+    }
   };
 
-  if (!token) {
+  if (isAuthenticating) {
+    return <p>Loading...</p>;
+  }
+  if (!isAuthenticated) {
     return <AuthPage onLoginSuccess={handleLoginSuccess} />;
   }
   return <DashboardPage onLogout={handleLogout} />;

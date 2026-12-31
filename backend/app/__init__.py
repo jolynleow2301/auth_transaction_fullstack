@@ -13,7 +13,12 @@ def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
 
-    CORS(app, resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGIN"]}})
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGIN"]}},
+        supports_credentials=True,
+        allow_headers=["Content-Type", "X-CSRF-TOKEN"],
+    )
 
     jwt.init_app(app)
 
