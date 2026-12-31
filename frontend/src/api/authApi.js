@@ -5,3 +5,7 @@ export const registerUser = (email, password) =>
 
 export const loginUser = (email, password) =>
   api.post("/login", { email: email, password: password });
+
+export const logoutUser = () => api.post("/logout");
+
+export const getCurrentUser = () => api.get("/me");

@@ -1,5 +1,4 @@
 import pymysql
-from flask_jwt_extended import create_access_token
 from werkzeug.security import generate_password_hash, check_password_hash
 
 from app.repositories import user_repo
@@ -29,5 +28,4 @@ def login_user(email, password):
     if not user or not check_password_hash(user["password_hash"], password):
         return {"error": "Invalid email or password"}, 401
 
-    token = create_access_token(identity=str(user["id"]))
-    return {"access_token": token, "email": user["email"]}, 200
+    return {"id": user["id"], "email": user["email"]}, 200
