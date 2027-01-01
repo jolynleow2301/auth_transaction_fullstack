@@ -8,7 +8,7 @@ import {
   deleteTransaction,
 } from "../api/transactionApi";
 
-export default function DashboardPage({ onLogout }) {
+export default function DashboardPage() {
   const [transactions, setTransactions] = useState([]);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -20,11 +20,7 @@ export default function DashboardPage({ onLogout }) {
       const res = await getTransactions();
       setTransactions(res.data);
     } catch (err) {
-      if (err.response?.status == 401) {
-        onLogout();
-      } else {
-        setError(err.response?.data?.error || "Failed to load transactions");
-      }
+      setError(err.response?.data?.error || "Failed to load transactions");
     } finally {
       setLoading(false);
     }
@@ -84,7 +80,6 @@ export default function DashboardPage({ onLogout }) {
         }}
       >
         <h2>My Wallet Ledger</h2>
-        <button onClick={onLogout}>Logout</button>
       </div>
       {error && <p style={{ color: "crimson" }}>{error}</p>}
 
